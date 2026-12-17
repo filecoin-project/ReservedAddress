@@ -112,6 +112,11 @@ accessdenied:
 MSTORE(0, 0x30cd7471)
 REVERT(28, 4)
 
+claimed:
+// error Claimed()
+MSTORE(0, 0xbcb47298)
+REVERT(28, 4)
+
 deploy:
 // deploy(address,address)
 
@@ -179,6 +184,7 @@ MSTORE(MSIZE, 0xbcbdfadcc59d9dc57408c9c0b8c471bde38115ed725ac4bbe1308d01651d5d99
 JUMPI(badhash, XOR(DUP3, AND(SHA3(11, 85), DUP1)))
 
 SLOAD(DUP2)
+JUMPI(claimed, ISZERO(SHR(160, DUP1)))
 JUMPI(accessdenied, XOR(CALLER, AND))
 
 // balanceOf[msg.sender]++
