@@ -1,6 +1,6 @@
 [
     {
-        "address": "0x000000000000c57CF0A1f923d44527e703F1ad70",
+        "address": "0x0000000000989e853377a8E4F738f23328418A2C",
         "construct": "src/Deployer.evm",
         "tests": [
             {
@@ -66,27 +66,35 @@
                 "name": "reserve address for reveal",
                 "gasUsed": "0xaa78",
                 "from": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
-                "input": "0xe75179a400000000000000000000000088e5a58067f6ce36c04bdc36ca0c53020dfb8bb2"
+                "input": "0xe75179a4000000000000000000000000abf8103bb913574c06503af48b26bb493f37fd48"
             },
             {
                 "name": "reveal by non-reserver reverts NotOwner",
-                "gasUsed": "0xbcc7",
+                "gasUsed": "0xbce0",
                 "from": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
-                "input": "0x5a62852500000000000000000000000088e5a58067f6ce36c04bdc36ca0c53020dfb8bb20123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+                "input": "0x5a628525000000000000000000000000abf8103bb913574c06503af48b26bb493f37fd480123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
                 "status": "0x0",
                 "output": "0x30cd7471"
             },
             {
                 "name": "reveal by reserver succeeds",
-                "gasUsed": "0x11e74",
+                "gasUsed": "0x11e8d",
                 "from": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
-                "input": "0x5a62852500000000000000000000000088e5a58067f6ce36c04bdc36ca0c53020dfb8bb20123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+                "input": "0x5a628525000000000000000000000000abf8103bb913574c06503af48b26bb493f37fd480123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+            },
+            {
+                "name": "reveal again by reserver reverts Claimed",
+                "gasUsed": "0x6f0f",
+                "status": "0x0",
+                "from": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+                "input": "0x5a628525000000000000000000000000abf8103bb913574c06503af48b26bb493f37fd480123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+                "output": "0xbcb47298"
             },
             {
                 "name": "ownerOf reflects revealer",
                 "gasUsed": "0x5cae",
                 "from": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
-                "input": "0x6352211e00000000000000000000000088e5a58067f6ce36c04bdc36ca0c53020dfb8bb2",
+                "input": "0x6352211e000000000000000000000000abf8103bb913574c06503af48b26bb493f37fd48",
                 "output": "0x000000000000000000000000a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
             }
         ]

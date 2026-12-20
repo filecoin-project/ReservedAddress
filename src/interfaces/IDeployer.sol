@@ -6,6 +6,7 @@ interface IDeployer {
     error ERC721TokenReceiverRejected();
     error NotOwner();
     error Reserved();
+    error Claimed();
     error BadSalt();
     error UnexpectedValue();
     error EmptyCode();

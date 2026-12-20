@@ -472,6 +472,11 @@
   },
   {
     "type": "error",
+    "name": "Claimed",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "ERC721TokenReceiverRejected",
     "inputs": []
   },
