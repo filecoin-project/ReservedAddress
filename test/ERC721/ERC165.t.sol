@@ -9,11 +9,10 @@ import {IERC165} from "../../src/interfaces/IERC165.sol";
 import {IERC721} from "../../src/interfaces/IERC721.sol";
 import {IERC721Metadata} from "../../src/interfaces/IERC721Metadata.sol";
 import {DeployerCheats} from "../../src/lib/DeployerCheats.sol";
+import {DEPLOYER} from "../../src/lib/IDeployerLibrary.sol";
 
 contract ERC165Test is Test {
     using DeployerCheats for Vm;
-
-    IDeployer constant DEPLOYER = IDeployer(0x000000000000c57CF0A1f923d44527e703F1ad70);
 
     function setUp() public {
         vm.deployDeployer();

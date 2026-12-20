@@ -4,7 +4,7 @@
         "code": "0x7f2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a5f5260205ff3"
     },
     {
-        "address": "0x000000000000c57CF0A1f923d44527e703F1ad70",
+        "address": "0x0000000000989e853377a8E4F738f23328418A2C",
         "construct": "src/Deployer.evm",
         "storage": {
             "0x9999999999999999999999999999999999999999": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"

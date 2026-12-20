@@ -3,7 +3,7 @@
 `ReservedAddress` is an immutable CREATE2 factory for claiming an address before choosing the code deployed there.
 Ownership of a claimed address is represented by an ERC-721 token whose token ID is the address.
 
-The factory is fixed at `0x000000000000c57CF0A1f923d44527e703F1ad70`.
+The factory is fixed at `0x0000000000989e853377a8E4F738f23328418A2C`.
 Deploying the same factory there on multiple EVM chains makes a salt resolve to the same reserved address on each chain.
 
 The fixed factory address depends on replaying the same signed legacy transaction on each chain.
@@ -15,7 +15,7 @@ Verify it and the deployed runtime code before relying on the factory.
 The reserved address depends only on the factory, a salt, and the factory's 32-byte deployment [trampoline](https://en.wikipedia.org/wiki/Trampoline_(computing)):
 
 ```solidity
-address constant DEPLOYER = 0x000000000000c57CF0A1f923d44527e703F1ad70;
+address constant DEPLOYER = 0x0000000000989e853377a8E4F738f23328418A2C;
 bytes32 constant INIT_CODE_HASH =
     0xbcbdfadcc59d9dc57408c9c0b8c471bde38115ed725ac4bbe1308d01651d5d99;
 
@@ -51,7 +51,7 @@ cd 1miner
 cargo build --release
 
 ./target/release/1miner create2 \
-  --deployer 0x000000000000c57CF0A1f923d44527e703F1ad70 \
+  --deployer 0x0000000000989e853377a8E4F738f23328418A2C \
   --init-code-hash 0xbcbdfadcc59d9dc57408c9c0b8c471bde38115ed725ac4bbe1308d01651d5d99 \
   --leading 0
 ```
@@ -64,7 +64,7 @@ independently before reserving:
 
 ```sh
 cast create2 \
-  --deployer 0x000000000000c57CF0A1f923d44527e703F1ad70 \
+  --deployer 0x0000000000989e853377a8E4F738f23328418A2C \
   --salt <mined salt> \
   --init-code-hash 0xbcbdfadcc59d9dc57408c9c0b8c471bde38115ed725ac4bbe1308d01651d5d99
 ```

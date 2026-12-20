@@ -164,6 +164,11 @@ contract DeploymentTest is Test {
 
         assertEq(DEPLOYER.balanceOf(sender), 0);
 
+        vm.expectRevert();
+        DEPLOYER.getApproved(reserved);
+
+        vm.expectEmit(address(DEPLOYER));
+        emit IDeployer.Transfer(address(0), sender, uint256(uint160(reserved)));
         vm.prank(sender);
         DEPLOYER.reveal(reserved, salt);
 
@@ -174,6 +179,12 @@ contract DeploymentTest is Test {
         (holder, expiry) = DEPLOYER.reservation(reserved);
         assertEq(holder, sender);
         assertEq(expiry, 0);
+        assertEq(DEPLOYER.getApproved(reserved), address(0));
+
+        // repeated reveal fails
+        vm.expectRevert(IDeployer.Claimed.selector);
+        vm.prank(sender);
+        DEPLOYER.reveal(reserved, salt);
 
         vm.expectRevert(IDeployer.NotOwner.selector);
         DEPLOYER.deploy(reserved, initCode);
